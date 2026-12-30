@@ -554,7 +554,8 @@
     }
 
     .showcases > h2,
-    .pipelines > h2 {
+    .pipelines > h2,
+    .citation > h2 {
       margin: 0 0 30px;
       text-align: center;
       font-size: clamp(32px, 4vw, 48px);
@@ -565,7 +566,7 @@
     .pipelines {
       max-width: var(--content);
       margin: 0 auto;
-      padding: 48px 28px 130px;
+      padding: 48px 28px 84px;
     }
 
     .pipeline-figure + .pipeline-figure { margin-top: 64px; }
@@ -849,6 +850,40 @@
     .video-load-button:focus-visible { border-color: var(--gold); }
     .video-load-button[hidden] { display: none; }
 
+    .citation {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 28px 96px;
+    }
+
+    .citation-box {
+      background: var(--panel-solid);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .citation-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--line);
+      color: var(--gold);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .citation-toolbar button { font-size: 13px; font-weight: 500; }
+
+    .citation pre {
+      margin: 0;
+      padding: clamp(16px, 2vw, 24px);
+      color: #e0ded7;
+      font: clamp(13px, 1.1vw, 15px)/1.7 ui-monospace, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
     footer {
       border-top: 1px solid var(--line);
       color: #757671;
@@ -905,7 +940,8 @@
       .story-chunk { flex-basis: 114px; }
       .story-caption { flex-wrap: wrap; }
       .showcases { padding: 28px 18px 24px; }
-      .pipelines { padding: 36px 18px 90px; }
+      .pipelines { padding: 36px 18px 56px; }
+      .citation { padding: 0 18px 64px; }
       .pipeline-figure + .pipeline-figure { margin-top: 40px; }
       .pipeline-figure p { font-size: 14px; }
       .section-head { grid-template-columns: 1fr; gap: 20px; }
@@ -1050,6 +1086,22 @@
         <img src="./figures/method-pipeline.png?v=ta-rope" alt="Overall pipeline of CineLong with long-term memory, short-term memory, Timestamp-Aware RoPE (TA-RoPE), the Goal-Driven Memory Agent (GDMA), and Audio-Visual Error Recycling (AVER).">
       </article>
     </section>
+
+    <section class="citation" id="citation" aria-labelledby="citation-title">
+      <h2 id="citation-title">Citation</h2>
+      <div class="citation-box">
+        <div class="citation-toolbar">
+          <span>BibTeX</span>
+          <button class="quiet-button" id="copy-bibtex" type="button" aria-live="polite">Copy BibTeX</button>
+        </div>
+        <pre><code id="bibtex">@inproceedings{cinelong2027,
+  title     = {CineLong: Consistent Long-Horizon Multi-Shot Audio-Visual Generation},
+  author    = {Minghong Cai and Zhenhao Yang and Kaixin Ding and Xiao Fu and Peiwen Sun and Yilei Jiang and Yuang Ai and Jiadi You and Xuyuan Xiong and Kaiqi Liu and Chuang Yu and Xiangyu Yue},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</code></pre>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -1058,6 +1110,22 @@
     </div>
   </footer>
 
+  <script>
+    const copyButton = document.getElementById("copy-bibtex");
+    const bibtex = document.getElementById("bibtex");
+    let copyTimer;
+    copyButton.addEventListener("click", async () => {
+      clearTimeout(copyTimer);
+      try {
+        await navigator.clipboard.writeText(bibtex.textContent);
+        copyButton.textContent = "Copied!";
+      } catch {
+        window.getSelection().selectAllChildren(bibtex);
+        copyButton.textContent = "Selected – copy manually";
+      }
+      copyTimer = setTimeout(() => { copyButton.textContent = "Copy BibTeX"; }, 3000);
+    });
+  </script>
   <script src="./data/chunk_data.js"></script>
   <script src="./data/story_prompts.js"></script>
   <script src="./video-loader.js"></script>
