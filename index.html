@@ -116,7 +116,7 @@
     .hero {
       position: relative;
       min-height: calc(100vh - 70px);
-      padding: 96px 28px 86px;
+      padding: clamp(44px, 7vh, 86px) 28px;
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -143,7 +143,7 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(180deg, rgba(4, 5, 8, 0.54) 0%, rgba(4, 5, 8, 0.28) 38%, rgba(4, 5, 8, 0.8) 100%),
+        linear-gradient(180deg, rgba(4, 5, 8, 0.54) 0%, rgba(4, 5, 8, 0.32) 35%, rgba(4, 5, 8, 0.65) 68%, rgba(4, 5, 8, 0.8) 100%),
         radial-gradient(circle at 50% 46%, rgba(7, 8, 12, 0.08), rgba(7, 8, 12, 0.58) 78%);
       pointer-events: none;
     }
@@ -152,6 +152,7 @@
       position: relative;
       z-index: 1;
       width: min(100%, 1080px);
+      min-width: 0;
       text-align: center;
       text-shadow: 0 3px 28px rgba(0, 0, 0, 0.86);
     }
@@ -191,14 +192,63 @@
       font-weight: 500;
       line-height: 1.08;
       letter-spacing: -0.035em;
+      text-wrap: balance;
     }
 
-    .hero-lede {
-      max-width: 590px;
-      margin: 28px auto 0;
+    .title-subtitle span { white-space: nowrap; }
+
+    .venue {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 26px 0 20px;
+      color: #f2cd83;
+      font-size: clamp(16px, 1.5vw, 20px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .venue::before, .venue::after {
+      content: "";
+      width: 58px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+
+    .venue::after { transform: scaleX(-1); }
+
+    .authors, .affiliations {
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      text-shadow: 0 1px 5px #050505, 0 2px 16px #050505;
+    }
+
+    .authors {
+      display: grid;
+      grid-template-columns: repeat(6, max-content);
+      gap: 7px clamp(14px, 1.8vw, 26px);
+      font-size: clamp(16px, 1.4vw, 19px);
+      font-weight: 550;
+    }
+
+    .affiliations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 24px;
+      margin-top: 15px;
       color: #e0ded7;
-      font-size: clamp(16px, 1.6vw, 20px);
-      line-height: 1.65;
+      font-size: clamp(14px, 1.15vw, 16px);
+    }
+
+    .hero-copy sup {
+      color: #f2cd83;
+      font-size: 0.7em;
+      font-weight: 650;
+      line-height: 0;
+      margin-inline: 0.15em;
     }
 
     .hero-actions {
@@ -826,10 +876,20 @@
       .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
+    @media (max-width: 920px) {
+      .authors { grid-template-columns: repeat(4, max-content); }
+    }
+
     @media (max-width: 720px) {
       .nav-inner { height: 62px; padding: 0 18px; }
       .nav-links a { display: none; }
-      .hero { padding: 62px 18px 64px; }
+      .hero { padding: 44px 18px; }
+      .title-name { margin-bottom: 20px; font-size: min(18vw, 76px); }
+      .title-subtitle { font-size: clamp(21px, 6vw, 24px); }
+      .venue { margin: 20px 0 16px; }
+      .authors { grid-template-columns: repeat(3, max-content); gap: 6px 18px; font-size: 15px; }
+      .affiliations { flex-direction: column; gap: 2px; font-size: 13px; }
+      .hero-actions { margin-top: 26px; }
       h1 { font-size: clamp(34px, 10vw, 50px); }
       .hero-visual { padding: 10px; border-radius: 19px; }
       .hero-caption { align-items: flex-start; flex-direction: column; gap: 2px; }
@@ -863,6 +923,10 @@
       .footer-inner { padding-left: 18px; padding-right: 18px; flex-direction: column; }
     }
 
+    @media (max-width: 490px) {
+      .authors { grid-template-columns: repeat(2, max-content); gap: 6px 24px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
@@ -894,8 +958,28 @@
       <div class="hero-copy">
         <h1 id="hero-title">
           <span class="title-name">CineLong</span>
-          <span class="title-subtitle">Consistent Long-Horizon Multi-Shot Audio-Visual Generation</span>
+          <span class="title-subtitle">Consistent <span>Long-Horizon</span> <span>Multi-Shot</span> <span>Audio-Visual</span> Generation</span>
         </h1>
+        <p class="venue">ICLR 2027</p>
+        <ul class="authors" aria-label="Authors">
+          <li>Minghong Cai<sup>1</sup></li>
+          <li>Zhenhao Yang<sup>2</sup></li>
+          <li>Kaixin Ding<sup>2</sup></li>
+          <li>Xiao Fu<sup>1</sup></li>
+          <li>Peiwen Sun<sup>1</sup></li>
+          <li>Yilei Jiang<sup>1</sup></li>
+          <li>Yuang Ai<sup>1</sup></li>
+          <li>Jiadi You<sup>2</sup></li>
+          <li>Xuyuan Xiong<sup>2</sup></li>
+          <li>Kaiqi Liu<sup>3</sup></li>
+          <li>Chuang Yu<sup>1</sup></li>
+          <li>Xiangyu Yue<sup>1</sup></li>
+        </ul>
+        <ul class="affiliations" aria-label="Affiliations">
+          <li><sup>1</sup>The Chinese University of Hong Kong</li>
+          <li><sup>2</sup>The University of Hong Kong</li>
+          <li><sup>3</sup>Peking University</li>
+        </ul>
         <div class="hero-actions">
           <a class="primary-button" href="#showcases">Compare methods</a>
           <button class="quiet-button" id="mute-all" type="button">Mute all</button>
