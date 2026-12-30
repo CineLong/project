@@ -254,7 +254,7 @@
     .paper-resources {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      max-width: 468px;
+      max-width: 500px;
       margin: 32px auto 0;
       gap: 14px;
       text-align: left;
@@ -264,11 +264,12 @@
     .resource {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 14px 20px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid rgba(223, 189, 116, 0.74);
       border-radius: 14px;
-      background: rgba(14, 15, 20, 0.76);
+      background: rgba(42, 34, 21, 0.84);
+      transition: background 160ms ease, border-color 160ms ease;
       backdrop-filter: blur(12px);
       font-size: 18px;
       font-weight: 650;
@@ -283,13 +284,7 @@
       color: #c7c6c3;
     }
 
-    a.resource {
-      border-color: rgba(223, 189, 116, 0.74);
-      background: rgba(42, 34, 21, 0.84);
-      transition: background 160ms ease, border-color 160ms ease;
-    }
-
-    a.resource:hover, a.resource:focus-visible {
+    .resource:hover, .resource:focus-visible {
       border-color: var(--gold);
       background: #49391d;
     }
@@ -1061,10 +1056,13 @@
               <path d="M5 19 19 5M6 5h13v13"/>
             </svg>
           </a>
-          <div class="resource">
+          <a class="resource" href="https://huggingface.co/onevfall/CineLong" target="_blank" rel="noopener noreferrer" aria-label="CineLong model weights on Hugging Face (opens in a new tab)">
             <img src="./figures/huggingface.svg" width="35" height="32" alt="">
-            <span>Hugging Face<small>Weights coming soon</small></span>
-          </div>
+            <span>Hugging Face<small>Model weights</small></span>
+            <svg class="resource-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 19 19 5M6 5h13v13"/>
+            </svg>
+          </a>
         </div>
       </div>
     </section>
