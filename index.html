@@ -251,31 +251,6 @@
       margin-inline: 0.15em;
     }
 
-    .hero-actions {
-      margin-top: 35px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .primary-button {
-      padding: 13px 21px;
-      border: 1px solid var(--gold);
-      border-radius: 999px;
-      color: #181510;
-      background: var(--gold);
-      font-size: 14px;
-      font-weight: 760;
-      transition: transform 160ms ease, box-shadow 160ms ease;
-    }
-
-    .primary-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 36px rgba(223, 189, 116, 0.2);
-    }
-
     .hero-stats {
       display: none;
       margin-top: 46px;
@@ -917,14 +892,14 @@
 
     @media (max-width: 720px) {
       .nav-inner { height: 62px; padding: 0 18px; }
-      .nav-links a { display: none; }
+      .nav-links a:not([href="#showcases"]) { display: none; }
+      .nav-links a[href="#showcases"] { padding: 12px 0; }
       .hero { padding: 44px 18px; }
       .title-name { margin-bottom: 20px; font-size: min(18vw, 76px); }
       .title-subtitle { font-size: clamp(21px, 6vw, 24px); }
       .venue { margin: 20px 0 16px; }
       .authors { grid-template-columns: repeat(3, max-content); gap: 6px 18px; font-size: 15px; }
       .affiliations { flex-direction: column; gap: 2px; font-size: 13px; }
-      .hero-actions { margin-top: 26px; }
       h1 { font-size: clamp(34px, 10vw, 50px); }
       .hero-visual { padding: 10px; border-radius: 19px; }
       .hero-caption { align-items: flex-start; flex-direction: column; gap: 2px; }
@@ -1016,13 +991,7 @@
           <li><sup>2</sup>The University of Hong Kong</li>
           <li><sup>3</sup>Peking University</li>
         </ul>
-        <div class="hero-actions">
-          <a class="primary-button" href="#showcases">Compare methods</a>
-          <button class="quiet-button" id="mute-all" type="button">Mute all</button>
-        </div>
       </div>
-
-
     </section>
 
     <section class="abstract" id="abstract" aria-labelledby="abstract-title">
@@ -1628,13 +1597,6 @@
       video.addEventListener("timeupdate", () => syncPromptToVideo(video));
       video.addEventListener("seeked", () => syncPromptToVideo(video));
     }
-
-    document.getElementById("mute-all").addEventListener("click", (event) => {
-      const videos = allVideos();
-      const shouldMute = videos.some((video) => !video.muted);
-      for (const video of videos) video.muted = shouldMute;
-      event.currentTarget.textContent = shouldMute ? "Unmute all" : "Mute all";
-    });
 
   </script>
 </body>
